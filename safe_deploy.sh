@@ -3,7 +3,7 @@
 # 주간 갱신분 자동 반영 훅. blind push 금지 — 스캔 통과 시에만 deploy.sh 실행.
 # 미래 주차에 실명(탈북 간증 게스트 등)이 재유입돼도 자동 발행되지 않게 차단.
 set -uo pipefail
-SRC="${NEXTGEN_SITE_SRC:-$HOME/.intimyai/rooms/nextgen_site}"
+SRC="${NEXTGEN_SITE_SRC:-$HOME/.intimyai/data/nextgen_site}"
 DEST="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FLAG="$HOME/.intimyai/NEXTGEN_DEPLOY_BLOCKED"
 rm -f "$FLAG"
@@ -39,7 +39,7 @@ scan "기존실명 재유입" '최승혁|현비파|이은성'
 #    실제로 2026-08-17에 두 번 데었다: ①게이트가 낡아 실명 7건을 4주간 통과시켰고,
 #    ②고친 게이트가 이번엔 산문("친구나 형제"·"특정 목사님")을 실명으로 오탐해 배포를 막았다.
 #    이제 양쪽 다 name_rules.py 한 곳의 술어를 쓴다(성씨 기반 판별).
-NAME_SCAN="$HOME/.intimyai/rooms/nextgen_hub/name_scan.py"
+NAME_SCAN="$HOME/.intimyai/data/nextgen_hub/name_scan.py"
 if [ ! -f "$NAME_SCAN" ]; then
   echo "🔴 게이트 실패 — 실명 판별기 없음: $NAME_SCAN. 배포 중단."
   touch "$FLAG"

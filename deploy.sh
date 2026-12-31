@@ -22,7 +22,7 @@ if [ -z "${NEXTGEN_DEPLOY_LOCKED:-}" ]; then
 fi
 
 # --- 소스 경로(룸 사이트 빌드 결과). 필요시 환경변수로 덮어쓰기 가능 ---
-SRC="${NEXTGEN_SITE_SRC:-$HOME/.intimyai/rooms/nextgen_site}"
+SRC="${NEXTGEN_SITE_SRC:-$HOME/.intimyai/data/nextgen_site}"
 DEST="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- 커밋 범위 = 변경 판정 범위. 여기 한 곳에서만 정의한다(둘이 어긋나면 08-26 18:00 rc=1이 재발한다) ---
@@ -39,8 +39,9 @@ fi
 
 echo "[1/4] 소스 → 배포 레포 동기화 (HTML만, 삭제분도 반영)"
 # .git / .nojekyll / deploy.sh / README.md 는 보존, html 트리만 거울복사
+# _src(초안·검토용·백업)는 공개하지 않는다 — 2026-12-31 박사님 결정. .gitignore 의 /_src/ 와 한 쌍.
 rsync -a --delete \
-  --exclude='.git/' --exclude='/_internal/' --include='*/' --include='*.html' --exclude='*' \
+  --exclude='.git/' --exclude='/_internal/' --exclude='/_src/' --include='*/' --include='*.html' --exclude='*' \
   "$SRC/" "$DEST/"
 
 # Jekyll 우회 마커 보장
